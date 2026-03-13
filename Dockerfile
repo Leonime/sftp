@@ -1,4 +1,7 @@
 FROM debian:trixie-slim
+ENV APP_HOME=/usr/src
+WORKDIR $APP_HOME
+
 LABEL authors="leonime"
 
 # Steps done in one RUN layer:
@@ -14,8 +17,9 @@ RUN apt-get update && \
 
 COPY files/sshd_config /etc/ssh/sshd_config
 COPY files/create-sftp-user /usr/local/bin/
-COPY files/entrypoint /
+COPY files/entrypoint.sh $APP_HOME/entrypoint.sh
+RUN chmod +x $APP_HOME/entrypoint.sh /usr/local/bin/create-sftp-user
 
 EXPOSE 22
 
-ENTRYPOINT ["/entrypoint"]
+ENTRYPOINT ["/usr/src/entrypoint.sh"]
